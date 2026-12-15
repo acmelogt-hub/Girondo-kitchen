@@ -1,0 +1,63 @@
+name: Capturas de recorrido
+
+on:
+  workflow_dispatch:
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libx11-dev libxi-dev libgl1-mesa-dev \
+            xvfb xdotool imagemagick mesa-utils
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Compilar y probar
+        run: |
+          cargo build --release
+          cargo test
+
+      - name: Recorrido con capturas
+        run: |
+          mkdir -p capturas
+          Xvfb :99 -screen 0 1280x800x24 &
+          export DISPLAY=:99
+          sleep 2
+          ./target/release/girondo-kitchen &
+          APP=$!
+          sleep 4
+          xdotool search --sync --name "." | head -1 | xargs -I{} xdotool windowfocus {}
+          snap() { sleep 1; import -window root "capturas/$1.png"; }
+
+          snap 01-inicio
+
+          xdotool type --delay 90 "Había una vez una máquina de escribir que no sabía callarse. "
+          xdotool type --delay 90 "Cada tecla dejaba una marca en la hoja."
+          snap 02-escribiendo
+
+          xdotool key ctrl+z; snap 03-deshacer
+          xdotool key ctrl+d; snap 04-hoja-negra
+          xdotool key ctrl+d
+          xdotool key ctrl+f; snap 05-modo-foco
+          xdotool key ctrl+f; xdotool key ctrl+f; xdotool key ctrl+f
+          xdotool key ctrl+r; snap 06-cinta-roja
+          xdotool key ctrl+r
+          xdotool key Escape; snap 07-opciones
+          xdotool key Escape
+          xdotool key shift+Return; snap 08-menu-guardar
+          xdotool key Escape
+
+          kill $APP || true
+          ls -la capturas
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas-recorrido
+          path: capturas/*.png
