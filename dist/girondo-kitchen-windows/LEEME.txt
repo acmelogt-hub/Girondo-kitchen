@@ -1,0 +1,76 @@
+GIRONDO KITCHEN - Versión para Windows 10
+==========================================
+
+Es una máquina de escribir en pantalla, con letras de pixel art.
+
+
+1. CÓMO ABRIRLO
+---------------
+
+  a) Descomprimí el archivo "girondo-kitchen-windows.zip".
+     Clic derecho sobre el archivo > "Extraer todo..." > "Extraer".
+
+  b) Entrá en la carpeta que se creó ("girondo-kitchen-windows").
+
+  c) Hacé doble clic en "girondo-kitchen.exe".
+
+
+2. SI APARECE "WINDOWS PROTEGIÓ TU PC"
+--------------------------------------
+
+Es normal. Pasa porque el programa no está firmado por Microsoft,
+no porque tenga nada malo. Hacé esto:
+
+  1. Hacé clic en "Más información" (el texto, no el botón).
+  2. Aparece el botón "Ejecutar de todas formas". Hacé clic ahí.
+
+Solo hace falta la primera vez.
+
+
+3. DÓNDE SE GUARDAN TUS COSAS
+-----------------------------
+
+  - Tus hojas guardadas, tu configuración y la papelera quedan en:
+      %APPDATA%\girondo-kitchen
+
+    Para abrir esa carpeta: apretá la tecla Windows + R, escribí
+    %APPDATA%\girondo-kitchen y apretá Enter.
+
+  - Cuando exportás una hoja, por defecto la guarda en "Documentos".
+
+
+4. ATAJOS BÁSICOS
+-----------------
+
+  Mayús + Enter    Terminar la hoja y abrir el menú para guardarla
+  Ctrl + Z         Deshacer lo último que escribiste
+  Ctrl + Retroceso Borrar la palabra de antes del cursor
+  Ctrl + D         Hoja negra, letra blanca
+  Esc              Abrir o cerrar Opciones
+  F11              Pantalla completa
+  Ctrl + F         Modo foco (resaltar la línea, ocultar todo, etc.)
+  Ctrl + R         Cinta negra / cinta roja
+  RePág / AvPág    Leer las hojas anteriores (cualquier otra tecla vuelve)
+
+  Todos los atajos se pueden cambiar en Opciones > Atajos.
+
+
+5. OPCIONAL
+-----------
+
+  - Letras propias: poné archivos .ttf u .otf en la carpeta "fuentes"
+    (dentro de la carpeta de la sección 3).
+  - Fondos propios: poné imágenes .png, .jpg o .gif animado en la
+    carpeta "fondos".
+  - Corrector ortográfico en español: poné los archivos es.aff y es.dic
+    en la carpeta "diccionarios".
+
+  Las letras que trae el programa ya están dentro del .exe.
+  Sus licencias están en la carpeta "licencias".
+
+
+6. SI ALGO SALE MAL
+-------------------
+
+  Si el programa se cierra solo o no abre, avisale a la persona que
+  te lo pasó y contale qué estabas haciendo.
